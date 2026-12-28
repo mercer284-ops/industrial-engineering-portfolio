@@ -1,0 +1,1 @@
+"""Synthetic assignment optimization benchmark."""

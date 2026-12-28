@@ -1,0 +1,33 @@
+name: Validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [logistics-optimization-benchmarks, water-allocation-optimization, quantum-algorithm-notebooks]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+      - run: python -m unittest discover -s tests -v
+        if: matrix.project == 'logistics-optimization-benchmarks'
+      - run: python -m unittest discover -v
+        if: matrix.project != 'logistics-optimization-benchmarks'
+
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install -r logistics-optimization-benchmarks/requirements.txt
+      - run: python scripts/verify_results.py

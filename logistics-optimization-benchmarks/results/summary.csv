@@ -1,0 +1,4 @@
+n,instances,sa_feasible_count,mean_gap_percent_feasible,mean_milp_seconds,mean_sa_seconds
+3,5,5,0.0,0.006861,0.268145
+5,5,5,7.6025,0.004164,0.227455
+7,5,5,51.9767,0.011266,0.255428
