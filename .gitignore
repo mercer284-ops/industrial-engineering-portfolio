@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+.DS_Store
+
+# Local configuration and generated files
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
